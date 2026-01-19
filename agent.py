@@ -30,7 +30,7 @@ from livekit.agents import (
 )
 from livekit.plugins import (
     cartesia,
-    groq,
+
     deepgram,
     noise_cancellation,
     silero,
@@ -148,8 +148,8 @@ follwing are the function tools as follows :
 2)send_email:If the user ask to send email then request the user to spell the each letter then make its string of letters and confirm before sending by spelling letter by letter the email.If email is not correct then start over again to get the correct email address.
 """,
             stt=deepgram.STT(),
-            llm=groq.LLM(model="llama-3.3-70b-versatile"),
-            #llm=google.LLM(model="gemini-2.0-flash"),
+
+            llm=google.LLM(model="gemini-2.0-flash-exp"),
            # llm=openai.LLM.with_deepseek(model="deepseek-chat"),
             tts=cartesia.TTS(api_key=os.getenv("CARTESIA_API_KEY"),voice="fd2ada67-c2d9-4afe-b474-6386b87d8fc3"),
             # use LiveKit's transformer-based turn detector
